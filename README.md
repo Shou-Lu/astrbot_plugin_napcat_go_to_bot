@@ -70,7 +70,7 @@
 - **出现 NapCat 下载失败时**，请到 releases 界面手动下载并放入插件数据目录：
 
 ```text
-%USERPROFILE%\.astrbot\data\plugins_data\pulid_napcat_go_to_astrbot
+%USERPROFILE%\.astrbot\data\plugins_data\astrbot_plugin_napcat_go_to_bot
 ```
 
 ```text
@@ -79,13 +79,13 @@ https://github.com/NapNeko/NapCatQQ/releases
 
 ## 数据与权限说明
 
-- 插件配置与 NapCat 文件保存在 AstrBot 的 `data/plugin_data/pulid_napcat_go_to_astrbot` 下，更新或重装插件不会覆盖
+- 插件配置与 NapCat 文件保存在 AstrBot 的 `data/plugin_data/astrbot_plugin_napcat_go_to_bot` 下，更新或重装插件不会覆盖；旧版 `pulid_napcat_go_to_astrbot` 目录会自动复用
 - Linux 本地模式需要执行 `apt`、`dpkg`、`chown` 等命令，因此会请求 sudo 权限
 - sudo 密码可选保存，保存时使用机器相关密钥加密后写入插件配置，仅在执行提权命令时解密使用
 
 ## 致谢
 
-- 界面布局与交互参考同作者的 [Snowluma Go](https://github.com/shou-lu/Snowluma-Go) 插件，样式表复用自该项目
+- 界面布局与交互参考同作者的 [Snowluma Go](https://github.com/shou-lu/astrbot_plugin_snowluma_go_to_bot) 插件，样式表复用自该项目
 - NapCat 项目：https://github.com/NapNeko/NapCatQQ
 
 ## 许可

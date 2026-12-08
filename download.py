@@ -737,7 +737,7 @@ exec xvfb-run -a -s "-screen 0 1280x800x24" qq --no-sandbox --disable-gpu --disa
             )
             self.log_lines.append("[qq-install] 手动下载地址（浏览器打开，任选其一）：")
             self.log_lines.append(
-                "[qq-install]   https://github.com/shou-lu/NC-Go/releases"
+                "[qq-install]   https://github.com/shou-lu/astrbot_plugin_napcat_go_to_bot/releases"
             )
             self.log_lines.append(
                 "[qq-install]   https://github.com/Rodert/qq-versions/releases"

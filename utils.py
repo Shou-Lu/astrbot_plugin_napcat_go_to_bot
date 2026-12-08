@@ -17,15 +17,16 @@ from typing import Optional, Dict, Any, Set, List, Tuple
 
 from astrbot.api import logger
 
-PLUGIN_NAME = "pulid_napcat_go_to_astrbot"
-PLUGIN_VERSION = "7.7.1"
+PLUGIN_NAME = "astrbot_plugin_napcat_go_to_bot"
+LEGACY_PLUGIN_NAME = "pulid_napcat_go_to_astrbot"
+PLUGIN_VERSION = "7.7.2"
 CONFIG_VERSION = 6
 
 # NapCat 单一稳定版本供应：不跟随上游 latest。
 # 上游新版会频繁触发 QQ 登录失效（被踢下线），因此只供应经长期验证的 4.18.5。
 NAPCAT_PINNED_VERSION = "4.18.5"
 NAPCAT_PINNED_RELEASE_TAG = f"napcat-v{NAPCAT_PINNED_VERSION}"
-NAPCAT_RELEASE_REPO = "shou-lu/NC-Go"
+NAPCAT_RELEASE_REPO = "shou-lu/astrbot_plugin_napcat_go_to_bot"
 NAPCAT_RELEASE_BASE = f"https://github.com/{NAPCAT_RELEASE_REPO}/releases/download"
 # 本仓库 release 资产 NapCat.Shell.zip 的 SHA256（发布时写入），用于完整性校验。
 NAPCAT_PINNED_SHA256 = (
@@ -162,7 +163,7 @@ NAPCAT_SUPPORTED_QQ_MAX = 999999
 RECOMMENDED_LINUXQQ_VERSION = "3.2.34"
 
 LINUXQQ_DEB_URLS = [
-    "https://github.com/shou-lu/NC-Go/releases/download/data-v0.0.0/QQ_3.2.34_Linux_amd64.deb",
+    "https://github.com/shou-lu/astrbot_plugin_napcat_go_to_bot/releases/download/data-v0.0.0/QQ_3.2.34_Linux_amd64.deb",
 ]
 
 IS_WINDOWS = platform.system() == "Windows"
@@ -545,6 +546,14 @@ def resolve_persistent_dir(context: Any) -> Path:
             candidate = (Path.cwd() / candidate).resolve()
         except Exception:
             candidate = candidate.absolute()
+    legacy = candidate.parent / LEGACY_PLUGIN_NAME
+    try:
+        empty = not candidate.exists() or not any(candidate.iterdir())
+    except OSError:
+        empty = False
+    if empty and legacy.is_dir() and legacy != candidate:
+        logger.info(f"[{PLUGIN_NAME}] 复用旧数据目录: {legacy}")
+        return legacy
     candidate.mkdir(parents=True, exist_ok=True)
     return candidate
 

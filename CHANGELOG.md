@@ -1,3 +1,8 @@
+# 7.7.2
+1. 版本号更新为 7.7.2
+2. 插件英文名同步为 `astrbot_plugin_napcat_go_to_bot`，仓库地址同步为 https://github.com/shou-lu/astrbot_plugin_napcat_go_to_bot
+3. 数据目录自动复用旧版 `pulid_napcat_go_to_astrbot`，升级后配置与 NapCat 文件不丢失
+
 # 7.7.1
 1. 版本号更新为 7.7.1
 2. 插件作者统一为「守禄」，仓库地址同步为 https://github.com/shou-lu/NC-Go
